@@ -1,0 +1,28 @@
+# Environment & Secrets (Never commit real API keys, passwords, or .env files!)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!*.env.example
+*.key
+*.pem
+*.p12
+
+# Build artifacts & dependencies
+frontend/node_modules/
+frontend/dist/
+**/node_modules/
+backend/target/
+**/target/
+*.jar
+*.war
+*.class
+
+# Logs & OS / IDE files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

@@ -1,0 +1,15 @@
+export const POPULAR_JOB_ROLES = [
+  'Java Developer',
+  'Python Developer',
+  'Full Stack Developer',
+  'Frontend Developer',
+  'Backend Developer',
+  'Software Engineer',
+  'AI/ML Engineer',
+  'Data Scientist',
+  'Data Analyst',
+  'Cloud Engineer',
+  'DevOps Engineer',
+  'Cybersecurity Engineer',
+  'QA Engineer',
+];
