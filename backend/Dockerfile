@@ -24,4 +24,4 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=45s --retries=3 \
   CMD wget -qO- "http://127.0.0.1:${PORT}/actuator/health" || exit 1
 
-ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=75.0 -Dserver.port=${PORT} -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "java -Xms128m -Xmx300m -XX:+UseSerialGC -Dserver.port=${PORT} -jar app.jar"]
