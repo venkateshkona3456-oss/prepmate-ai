@@ -76,7 +76,7 @@ public class DataSeeder implements CommandLineRunner {
         try (Connection conn = dataSource.getConnection()) {
             String product = conn.getMetaData().getDatabaseProductName();
             if (product != null && product.toLowerCase().contains("mysql")) {
-                jdbcTemplate.execute("ALTER TABLE company_prep_modules MODIFY COLUMN company_name VARCHAR(80) NOT NULL");
+                jdbcTemplate.execute("ALTER TABLE company_prep_modules MODIFY COLUMN company_name VARCHAR(100) NOT NULL");
                 jdbcTemplate.execute("ALTER TABLE aptitude_questions MODIFY COLUMN category VARCHAR(30) NOT NULL");
                 jdbcTemplate.execute("ALTER TABLE aptitude_questions MODIFY COLUMN difficulty VARCHAR(20) DEFAULT 'MEDIUM'");
                 jdbcTemplate.execute("ALTER TABLE coding_problems MODIFY COLUMN language VARCHAR(20) NOT NULL");

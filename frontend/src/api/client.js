@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL || '/api').trim().replace(/\/+$/, '');
+const API_BASE = rawApiBase === '/api' || rawApiBase.endsWith('/api') ? rawApiBase : `${rawApiBase}/api`;
 
 function parseSafeJson(text) {
   if (!text) return null;
@@ -24,7 +25,7 @@ export async function apiRequest(path, options = {}) {
       headers,
     });
   } catch (networkErr) {
-    throw new Error('Cannot connect to backend server. Make sure Spring Boot is running on http://localhost:8080.');
+    throw new Error('Cannot connect to backend API server. Please verify the API URL and server status.');
   }
 
   if (response.status === 401) {
@@ -39,7 +40,7 @@ export async function apiRequest(path, options = {}) {
   if (!response.ok) {
     if (response.status === 500 && !data) {
       throw new Error(
-        'Backend API unreachable or returned an internal error (HTTP 500). Ensure Spring Boot is running on http://localhost:8080 and connected to MySQL.'
+        'Backend API unreachable or returned an internal error (HTTP 500). Ensure the API service is running and connected to MySQL.'
       );
     }
     const message = data?.message || data?.error || (text && text.length < 200 ? text : null) || `Request failed (${response.status})`;

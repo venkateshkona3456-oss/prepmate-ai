@@ -49,6 +49,11 @@ public class DashboardController {
         this.achievementRepo = achievementRepo;
     }
 
+    @GetMapping("/health")
+    public Map<String, Object> health() {
+        return Map.of("status", "UP", "service", "prepmate-backend");
+    }
+
     @GetMapping("/dashboard")
     public Map<String, Object> getDashboard(Authentication auth) {
         Long userId = (Long) auth.getPrincipal();

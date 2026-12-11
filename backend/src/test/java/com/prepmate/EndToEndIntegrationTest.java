@@ -83,7 +83,13 @@ class EndToEndIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.targetRole").value("AI/ML Engineer"));
 
-        // 2. Verify unauthenticated or invalid-token access returns 401 Unauthorized
+        // 2. Verify unauthenticated or invalid-token access returns 401 Unauthorized, while health checks are public
+        mockMvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"));
         mockMvc.perform(get("/api/dashboard"))
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(get("/api/dashboard")
